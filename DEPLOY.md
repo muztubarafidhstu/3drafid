@@ -121,6 +121,8 @@ cd C:\shop
 
 Update later: `cd C:\shop; git pull; npm ci --omit=dev`, then restart window 2. Your `data` folder and `live-settings.bat` are not touched by `git pull`. This route was not tried here.
 
+**Prefer Command Prompt (cmd)?** It works too, and npm needs no policy change there. Differences from PowerShell: skip `Set-ExecutionPolicy`, use `cd /d C:\shop`, open the tunnel file with `notepad %USERPROFILE%\.cloudflared\config.yml`, and start the shop with `start-live.bat`. All other commands are the same. Do not paste lines that start with `#` into cmd.
+
 ## C. Server without Docker
 
 ```bash
