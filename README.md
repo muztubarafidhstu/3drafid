@@ -109,6 +109,15 @@ What customers see:
 
 Notes: removing a filter from a category deletes its values from that category's products (you are asked first). Moving a product to another category clears the values that category does not use, and tells you. Filters, like prices, appear on the website by themselves.
 
+## Demo products
+
+`demo/demo-products.xlsx` holds 38 sample products in 9 categories (printers, filament, resin, nozzles, hotends, heat beds, electronics, tools, lubricants), and `demo/photos/` holds a sample picture for each. Every SKU starts with `DEMO-`. Prices, stock and buying costs are made-up.
+
+1. Admin → **Import** → choose `demo/demo-products.xlsx` → check the preview → **Import**. The filters (Brand, Colour, Material and so on) are filled in automatically.
+2. Admin → **Photos** → drag in the whole `demo/photos` folder.
+
+The shop updates by itself. To remove the demo later, search `DEMO-` in **Products** and delete those rows. `npm run make-demo` writes the same files again (useful for showing a new client how the shop looks before their own products are loaded).
+
 ## Payment and invoices
 
 - **Customer side:** on the basket page the customer enters name, mobile and delivery address (house or flat, road or street, area, district), then picks how to pay. *Cash on delivery* needs nothing more. *bKash* shows your number and an optional box for the transaction ID. *Bank transfer* shows your account details and an optional reference box. Only the methods you set up are offered.

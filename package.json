@@ -7,7 +7,8 @@
     "start": "node server.js",
     "build": "node lib/build-cli.js",
     "test": "node --test test/*.test.js",
-    "set-password": "node scripts/set-password.js"
+    "set-password": "node scripts/set-password.js",
+    "make-demo": "node scripts/make-demo.js"
   },
   "engines": {
     "node": ">=18"
