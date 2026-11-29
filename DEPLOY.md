@@ -74,8 +74,13 @@ If Cloudflare asks for a payment method when you open Zero Trust, the free plan 
 Needs rafid0.com on Cloudflare (Active). No Zero Trust dashboard is used, so this route normally does not ask for a card.
 
 ```powershell
-# 1. tools (once). Close and reopen PowerShell afterwards.
-winget install Git.Git OpenJS.NodeJS.LTS Cloudflare.cloudflared
+# 1. tools (once). winget installs one program per command. Close and reopen PowerShell afterwards.
+winget install --id Git.Git -e
+winget install --id OpenJS.NodeJS.LTS -e
+winget install --id Cloudflare.cloudflared -e
+# allow npm to run in PowerShell (answer Y if it asks)
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+cloudflared --version     # must print a version; if not, reopen PowerShell
 
 # 2. the program
 git clone https://github.com/muztubarafidhstu/3drafid.git C:\shop
@@ -103,7 +108,7 @@ ingress:
   - service: http_status:404
 ```
 
-Then run the two programs, each in its own PowerShell window, and keep both open:
+Paste one command at a time. Then run the two programs, each in its own PowerShell window, and keep both open:
 
 ```powershell
 # window 1: the tunnel
