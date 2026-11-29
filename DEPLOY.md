@@ -50,21 +50,24 @@ Restore or move to another server: install as above, stop it (`docker compose do
 docker compose exec shop npm run set-password
 ```
 
-## B. Free, from your own PC (Cloudflare Tunnel)
+## B. Free, from your own Windows PC (Cloudflare Tunnel)
 
-Costs nothing but the shop is online only while the PC and the program are running. Good for trying things; not for a client's real shop.
+Costs nothing, but the shop is online only while the PC is on and the two programs below are running. Good for trying things; not for a client's real shop.
 
-1. Cloudflare account with your domain on it. Install `cloudflared`, run `cloudflared tunnel login`, create a tunnel.
-2. Add two public hostnames to the tunnel, both with service `http://localhost:3000`: `3d.yourdomain.com` and `3d-admin.yourdomain.com`.
-3. Start the program with the same settings as in `.env`:
+**You need:** rafid0.com's DNS on Cloudflare (free plan, status Active), and Node.js (LTS) from https://nodejs.org.
 
-   ```bash
-   npm ci --omit=dev
-   ADMIN_HOST=3d-admin.yourdomain.com SITE_HOST=3d.yourdomain.com SITE_URL=https://3d.yourdomain.com \
-   TRUST_PROXY=1 COOKIE_SECURE=1 ADMIN_PASSWORD='choose-a-long-password' node server.js
-   ```
+1. **Get the program.** On GitHub open the repo, press **Code → Download ZIP**, and unzip it, for example to `C:\shop`.
+2. **Tunnel.** In Cloudflare open **Zero Trust → Networks → Tunnels → Create a tunnel → Cloudflared**. Copy the Windows install command it shows, run it in an administrator Command Prompt (this installs `cloudflared` as a Windows service that starts with the PC). Then add two **public hostnames**, both with type `HTTP` and URL `127.0.0.1:3000`:
+   - `3d.yourdomain.com`
+   - `3d-admin.yourdomain.com`
 
-This route was not tried here.
+   (Use `127.0.0.1`, not `localhost`, because the shop listens on IPv4 only.)
+3. **Start the shop.** Double-click `start-live.bat`. The first time it creates `live-settings.bat` and opens it in Notepad: set the two names and the password, save, close, and double-click `start-live.bat` again. Keep the black window open.
+4. **Open** `https://3d-admin.yourdomain.com`, sign in, then change the password in **Settings**. The customer website is at `https://3d.yourdomain.com`.
+
+To update later: download the new ZIP, copy your old `data` folder and `live-settings.bat` into it, and start again.
+
+If Cloudflare asks for a payment method when you open Zero Trust, the free plan is not charged; if you have no card, use the command-line tunnel (`cloudflared tunnel login`, `create`, `route dns`) instead. This route was not tried here.
 
 ## C. Server without Docker
 
