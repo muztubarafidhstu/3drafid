@@ -69,6 +69,53 @@ To update later: download the new ZIP, copy your old `data` folder and `live-set
 
 If Cloudflare asks for a payment method when you open Zero Trust, the free plan is not charged; if you have no card, use the command-line tunnel (`cloudflared tunnel login`, `create`, `route dns`) instead. This route was not tried here.
 
+### B2. The same thing, all from the terminal (Windows PowerShell)
+
+Needs rafid0.com on Cloudflare (Active). No Zero Trust dashboard is used, so this route normally does not ask for a card.
+
+```powershell
+# 1. tools (once). Close and reopen PowerShell afterwards.
+winget install Git.Git OpenJS.NodeJS.LTS Cloudflare.cloudflared
+
+# 2. the program
+git clone https://github.com/muztubarafidhstu/3drafid.git C:\shop
+cd C:\shop
+npm ci --omit=dev
+
+# 3. the tunnel (a browser opens once: sign in and pick rafid0.com)
+cloudflared tunnel login
+cloudflared tunnel create shop        # prints a TUNNEL-ID and the path of its .json credentials file
+cloudflared tunnel route dns shop 3d.rafid0.com
+cloudflared tunnel route dns shop 3d-admin.rafid0.com
+notepad $env:USERPROFILE\.cloudflared\config.yml
+```
+
+Put this in `config.yml` (replace `YOU` and `TUNNEL-ID` with what `tunnel create` printed), save and close:
+
+```yaml
+tunnel: TUNNEL-ID
+credentials-file: C:\Users\YOU\.cloudflared\TUNNEL-ID.json
+ingress:
+  - hostname: 3d.rafid0.com
+    service: http://127.0.0.1:3000
+  - hostname: 3d-admin.rafid0.com
+    service: http://127.0.0.1:3000
+  - service: http_status:404
+```
+
+Then run the two programs, each in its own PowerShell window, and keep both open:
+
+```powershell
+# window 1: the tunnel
+cloudflared tunnel run shop
+
+# window 2: the shop (first time: it opens Notepad for your two names and password, then run it again)
+cd C:\shop
+.\start-live.bat
+```
+
+Update later: `cd C:\shop; git pull; npm ci --omit=dev`, then restart window 2. Your `data` folder and `live-settings.bat` are not touched by `git pull`. This route was not tried here.
+
 ## C. Server without Docker
 
 ```bash
